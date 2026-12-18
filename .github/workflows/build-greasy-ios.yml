@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +34,16 @@ jobs:
         run: Scripts/build-script-host.sh
       - name: Build Python host
         run: Scripts/build-python-host.sh
+      - name: Build Apple FFmpeg
+        run: Scripts/build-apple-ffmpeg.sh
+      - name: Build Apple LibASS
+        run: Scripts/build-apple-libass.sh
+      - name: Build Apple SherpaOnnx
+        run: Scripts/build-apple-sherpa-onnx.sh
+      - name: Build Apple MPV
+        run: Scripts/build-apple-mpv.sh
+      - name: Build Aether frameworks
+        run: Scripts/build-apple-aether.sh || true
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build iOS app (unsigned)
