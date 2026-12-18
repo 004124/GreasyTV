@@ -17,7 +17,7 @@ jobs:
           java-version: '19'
       - name: Install tools
         run: |
-          brew install xcodegen maven cmake ninja pkg-config || true
+          brew install xcodegen maven cmake ninja pkg-config autoconf automake libtool || true
           curl -LsSf https://astral.sh/uv/install.sh | sh
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       - name: Build JavaHost
